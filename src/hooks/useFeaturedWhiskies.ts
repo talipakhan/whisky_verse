@@ -28,6 +28,7 @@ export function useFeaturedWhiskies() {
           image_url,
           created_at
         `)
+        .eq('is_published', true) // Only show published whiskies
         .not('image_url', 'is', null) // Only whiskies with images
         .order('rating', { ascending: false, nullsLast: true })
         .order('created_at', { ascending: false })

@@ -186,10 +186,10 @@ export function useWhiskiesMultilingual() {
         `, { count: 'exact' })
         .order('created_at', { ascending: false })
 
-      // Temporarily disabled for testing - will re-enable after database is updated
-      // if (!includeUnpublished) {
-      //   query = query.or('is_published.eq.true,is_published.is.null')
-      // }
+      // Filter unpublished whiskies (only show published ones to non-admins)
+      if (!includeUnpublished) {
+        query = query.eq('is_published', true)
+      }
 
       // Filters on base table (server-side)
       if (countryFilter) {
@@ -227,7 +227,7 @@ export function useWhiskiesMultilingual() {
             .from('whiskies')
             .select('*', { count: 'exact' })
             .order('created_at', { ascending: false })
-          // if (!includeUnpublished) baseQuery = baseQuery.or('is_published.eq.true,is_published.is.null')
+          if (!includeUnpublished) baseQuery = baseQuery.eq('is_published', true)
           if (countryFilter) baseQuery = baseQuery.eq('country', countryFilter)
           if (typeFilter) baseQuery = baseQuery.eq('type', typeFilter)
           if (searchTerm && searchTerm.trim().length >= 3) {
