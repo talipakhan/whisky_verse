@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, Search, Camera, User, Heart, MapPin } from 'lucide-react'
+import { Home, Search, Camera, User, Heart } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useAuth } from '@/contexts/AuthContext'
 import { useHapticFeedback } from '@/hooks/useHapticFeedback'
@@ -22,12 +22,6 @@ const navItems: MobileNavItem[] = [
     icon: <Search className="w-5 h-5" />,
     label: 'Keşfet',
     path: '/whiskies'
-  },
-  {
-    icon: <MapPin className="w-5 h-5" />,
-    label: 'Yakınımda',
-    path: '/nearby',
-    requiresAuth: false
   },
   {
     icon: <Camera className="w-5 h-5" />,
@@ -124,20 +118,4 @@ export function MobileNavigation() {
   )
 }
 
-// Hook to detect if device is mobile
-export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState(false)
-
-  React.useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
-
-  return isMobile
-}
+// Note: useIsMobile is available in @/hooks/use-mobile.tsx

@@ -98,7 +98,7 @@ export type Database = {
           full_name: string | null
           avatar_url: string | null
           role: 'user' | 'vip' | 'admin'
-          language: 'tr' | 'en'
+          language: 'tr' | 'en' | 'ru' | 'bg'
           bio: string | null
           location: string | null
           website: string | null
@@ -114,7 +114,7 @@ export type Database = {
           full_name?: string | null
           avatar_url?: string | null
           role?: 'user' | 'vip' | 'admin'
-          language?: 'tr' | 'en'
+          language?: 'tr' | 'en' | 'ru' | 'bg'
           bio?: string | null
           location?: string | null
           website?: string | null
@@ -130,7 +130,7 @@ export type Database = {
           full_name?: string | null
           avatar_url?: string | null
           role?: 'user' | 'vip' | 'admin'
-          language?: 'tr' | 'en'
+          language?: 'tr' | 'en' | 'ru' | 'bg'
           bio?: string | null
           location?: string | null
           website?: string | null
@@ -157,6 +157,7 @@ export type Database = {
           finish: string | null
           description: string | null
           image_url: string | null
+          is_published: boolean
           created_by: string | null
           created_at: string
           updated_at: string
@@ -176,6 +177,7 @@ export type Database = {
           finish?: string | null
           description?: string | null
           image_url?: string | null
+          is_published?: boolean
           created_by?: string | null
           created_at?: string
           updated_at?: string
@@ -195,6 +197,7 @@ export type Database = {
           finish?: string | null
           description?: string | null
           image_url?: string | null
+          is_published?: boolean
           created_by?: string | null
           created_at?: string
           updated_at?: string

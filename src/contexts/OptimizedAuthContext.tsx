@@ -270,22 +270,18 @@ export function OptimizedAuthProvider({ children }: { children: React.ReactNode 
         throw new Error('No user logged in')
       }
 
-      try {
-        const { error } = await supabase
-          .from('profiles')
-          .update({ ...updates, updated_at: new Date().toISOString() })
-          .eq('id', user.id)
+      const { error } = await supabase
+        .from('profiles')
+        .update({ ...updates, updated_at: new Date().toISOString() })
+        .eq('id', user.id)
 
-        if (error) {
-          console.error('Profile update error:', error)
-          throw error
-        }
-
-        // Update local state
-        setProfile(prev => prev ? { ...prev, ...updates } : null)
-      } catch (error) {
+      if (error) {
+        console.error('Profile update error:', error)
         throw error
       }
+
+      // Update local state
+      setProfile(prev => prev ? { ...prev, ...updates } : null)
     }
   }), [user])
 
@@ -299,6 +295,7 @@ export function OptimizedAuthProvider({ children }: { children: React.ReactNode 
 }
 
 // Separate hooks for state and actions to prevent unnecessary re-renders
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuthState() {
   const context = useContext(AuthStateContext)
   if (context === undefined) {
@@ -307,6 +304,7 @@ export function useAuthState() {
   return context
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuthActions() {
   const context = useContext(AuthActionsContext)
   if (context === undefined) {
@@ -316,6 +314,7 @@ export function useAuthActions() {
 }
 
 // Convenience hook that combines both (use sparingly)
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const state = useAuthState()
   const actions = useAuthActions()

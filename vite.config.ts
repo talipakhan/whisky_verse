@@ -82,6 +82,11 @@ export default defineConfig({
           supabase: ['@supabase/supabase-js'],
           ui: ['framer-motion', 'lucide-react'],
           qr: ['qrcode', 'qr-scanner'],
+          // New optimizations
+          charts: ['recharts'],
+          i18n: ['i18next', 'react-i18next', 'i18next-http-backend', 'i18next-browser-languagedetector'],
+          query: ['@tanstack/react-query'],
+          toast: ['react-hot-toast']
         }
       }
     },

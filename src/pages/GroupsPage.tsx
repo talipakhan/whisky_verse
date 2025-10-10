@@ -149,7 +149,7 @@ export function GroupsPage() {
   useEffect(() => {
     loadGroups()
     loadMyGroups()
-  }, [])
+  }, [loadGroups, loadMyGroups])
 
   // Redirect if not VIP
   if (!user || (profile?.role !== 'vip' && profile?.role !== 'admin')) {

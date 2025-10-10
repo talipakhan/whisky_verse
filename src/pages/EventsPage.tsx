@@ -224,7 +224,7 @@ export function EventsPage() {
     loadEvents()
     loadMyEvents()
     loadMyGroups()
-  }, [])
+  }, [loadEvents, loadMyEvents, loadMyGroups])
 
   // Redirect if not VIP
   if (!user || (profile?.role !== 'vip' && profile?.role !== 'admin')) {

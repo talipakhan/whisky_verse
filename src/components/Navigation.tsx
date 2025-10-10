@@ -61,7 +61,6 @@ export function Navigation() {
     const baseItems = [
       { path: '/', label: t('navigation.home'), icon: Home },
       { path: '/whiskies', label: t('navigation.whiskies'), icon: Search },
-      { path: '/nearby', label: t('navigation.nearby') || 'Yakınımda', icon: MapPin },
     ]
 
     if (!user) {

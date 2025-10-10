@@ -53,7 +53,7 @@ export function CameraCapture({ isOpen, onClose, onCapture, title = "FotoÄŸraf Ã
       if (hasFlash && flashEnabled) {
         constraints.video = {
           ...constraints.video,
-          // @ts-ignore - torch is not in standard types yet
+          // @ts-expect-error - torch is not in standard types yet
           torch: true
         }
       }

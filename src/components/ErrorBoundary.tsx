@@ -206,29 +206,4 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 }
 
-// Hook-based error handler for functional components
-export function useErrorHandler() {
-  return (error: Error, errorInfo?: ErrorInfo) => {
-    console.error('Error caught by error handler:', error, errorInfo)
-    
-    // Detect React Error #300
-    if (error.message.includes('300') || error.message.includes('hooks')) {
-      console.error('🚨 useErrorHandler detected React Error #300!')
-      console.error('Attempting cleanup and recovery...')
-      
-      // Clear any problematic state
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
-    }
-  }
-}
-
-// Safe component wrapper to prevent hooks violations
-export function SafeComponent({ children, fallback }: { children: React.ReactNode, fallback?: React.ReactNode }) {
-  return (
-    <ErrorBoundary fallback={fallback}>
-      {children}
-    </ErrorBoundary>
-  )
-}
+// Note: useErrorHandler moved to @/hooks/useErrorHandler.ts to avoid fast-refresh warnings

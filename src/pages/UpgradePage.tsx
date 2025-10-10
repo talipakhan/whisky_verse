@@ -123,7 +123,7 @@ export function UpgradePage() {
   useEffect(() => {
     loadPlansAndSubscription()
     handlePaymentResult()
-  }, [user])
+  }, [user, loadPlansAndSubscription, handlePaymentResult])
 
   const handleSubscribe = async (planType: string) => {
     if (!user) {

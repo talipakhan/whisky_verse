@@ -374,6 +374,7 @@ function WhiskiesPageContent() {
               finish,
               color,
               created_at,
+              is_published,
               whisky_translations:whisky_translations (
                 language_code,
                 name,
@@ -389,6 +390,8 @@ function WhiskiesPageContent() {
               )
             `)
             .eq('id', whiskyIdNum)
+            // TODO: Uncomment after running migration 014_add_whiskies_published_status.sql
+            // .eq('is_published', true)
             .single()
 
           if (whiskyError || !whiskyData) {
@@ -624,11 +627,16 @@ function WhiskiesPageContent() {
 
   // Apply client-side letter filtering on top of server-side filtering
   const filteredWhiskies = useMemo(() => {
-    if (!selectedLetter) return whiskies
+    let result = whiskies
 
-    return whiskies.filter(whisky =>
-      whisky.name.toLowerCase().startsWith(selectedLetter.toLowerCase())
-    )
+    // Client-side letter filter (only if selected)
+    if (selectedLetter) {
+      result = result.filter(whisky =>
+        whisky.name.toLowerCase().startsWith(selectedLetter.toLowerCase())
+      )
+    }
+
+    return result
   }, [whiskies, selectedLetter])
 
   // Get unique countries and types for filters

@@ -31,7 +31,7 @@ serve(async (req) => {
     let apiUrl = ''
 
     switch (endpoint) {
-      case 'nearby':
+      case 'nearby': {
         if (!lat || !lng) {
           throw new Error('Latitude and longitude are required for nearby search')
         }
@@ -44,8 +44,9 @@ serve(async (req) => {
         })
         apiUrl = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?${nearbyParams}`
         break
+      }
 
-      case 'textsearch':
+      case 'textsearch': {
         if (!query) {
           throw new Error('Query is required for text search')
         }
@@ -59,8 +60,9 @@ serve(async (req) => {
         }
         apiUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?${textParams}`
         break
+      }
 
-      case 'details':
+      case 'details': {
         if (!placeId) {
           throw new Error('Place ID is required for place details')
         }
@@ -71,8 +73,9 @@ serve(async (req) => {
         })
         apiUrl = `https://maps.googleapis.com/maps/api/place/details/json?${detailsParams}`
         break
+      }
 
-      case 'photo':
+      case 'photo': {
         const photoReference = searchParams.get('photo_reference')
         const maxwidth = searchParams.get('maxwidth') || '400'
         const maxheight = searchParams.get('maxheight')
@@ -103,6 +106,7 @@ serve(async (req) => {
             'Content-Type': photoResponse.headers.get('content-type') || 'image/jpeg',
           },
         })
+      }
 
       default:
         throw new Error('Invalid endpoint. Use: nearby, textsearch, details, or photo')

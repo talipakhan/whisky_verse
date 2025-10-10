@@ -7,7 +7,7 @@ interface Profile {
   email: string
   full_name: string
   role: 'user' | 'vip' | 'admin'
-  language: 'tr' | 'en'
+  language: 'tr' | 'en' | 'ru' | 'bg'
   avatar_url?: string | null
   bio?: string | null
   location?: string | null
@@ -189,7 +189,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       subscription.unsubscribe()
     }
-  }, [])
+    // Note: isHMRRecovering intentionally excluded - used as a flag only
+  }, [loadUserProfile])
 
   // Sign in method
   const signIn = async (email: string, password: string) => {
@@ -302,26 +303,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error('No user logged in')
     }
 
-    try {
-      const { error } = await supabase
-        .from('profiles')
-        .update({ ...updates, updated_at: new Date().toISOString() })
-        .eq('id', user.id)
+    const { error } = await supabase
+      .from('profiles')
+      .update({ ...updates, updated_at: new Date().toISOString() })
+      .eq('id', user.id)
 
-      if (error) {
-        console.error('Profile update error:', error)
-        
-        // No special admin bypass - all users must follow same security rules
-        
-        throw error
-      }
-
-      // Update local state
-      setProfile(prev => prev ? { ...prev, ...updates } : null)
-    } catch (error) {
-      // No admin bypass allowed - all users must follow security rules
+    if (error) {
+      console.error('Profile update error:', error)
       throw error
     }
+
+    // Update local state
+    setProfile(prev => prev ? { ...prev, ...updates } : null)
   }
 
   const value: AuthContextType = {
@@ -343,6 +336,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
   if (context === undefined) {
